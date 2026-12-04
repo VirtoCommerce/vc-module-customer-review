@@ -135,16 +135,13 @@ namespace VirtoCommerce.CustomerReviews.Data.Services
         public async Task<RatingEntityStoreDto[]> GetRatingsAsync(string[] entityIds, string entityType)
         {
             var storeSearchCriteria = AbstractTypeFactory<StoreSearchCriteria>.TryCreateInstance();
-            storeSearchCriteria.Take = int.MaxValue;
 
-            var storeSearchResult = await _storeSearchService.SearchNoCloneAsync(storeSearchCriteria);
+            var stores = await _storeSearchService.SearchAllNoCloneAsync(storeSearchCriteria);
 
             var result = new List<RatingEntityStoreDto>();
 
             using (var repository = _repositoryFactory())
             {
-                var stores = storeSearchResult.Results;
-
                 var ratings = await repository.GetAsync(null, entityIds, entityType);
                 if (ratings.Any())
                 {
