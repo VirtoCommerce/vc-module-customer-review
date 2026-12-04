@@ -70,9 +70,7 @@
               <VcCol>
                 <div class="reviews-field">
                   <VcLabel>{{ $t("CUSTOMER_REVIEWS.FIELDS.STATUS") }}</VcLabel>
-                  <div class="tw-inline-flex">
-                    <VcStatus :variant="statusVariant(item.reviewStatus)">{{ $t(statusKey(item.reviewStatus)) }}</VcStatus>
-                  </div>
+                  <VcStatus :variant="statusVariant(item.reviewStatus)">{{ $t(statusKey(item.reviewStatus)) }}</VcStatus>
                 </div>
               </VcCol>
             </VcRow>
