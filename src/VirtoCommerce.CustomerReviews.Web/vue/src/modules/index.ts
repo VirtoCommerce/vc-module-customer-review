@@ -8,7 +8,7 @@ import { registerReviewsCounter } from "./menuCounter";
 // The product's rating and reviews on the Catalog module's product blade (legacy itemDetail widget, customerReviews:read)
 registerExternalWidget({
   id: "CustomerReviewsProductRating",
-  title: "Reviews",
+  title: "CUSTOMER_REVIEWS.WIDGETS.NO_RATING",
   component: markRaw(ProductRatingWidget),
   targetBlades: ["CatalogProductDetails"],
   isVisible: (blade) => !!blade?.param && usePermissions().hasAccess("customerReviews:read"),

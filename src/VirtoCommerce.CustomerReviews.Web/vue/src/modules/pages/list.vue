@@ -68,9 +68,7 @@
         always-visible
       >
         <template #body="{ data }">
-          <div class="dash-inline">
-            <VcStatus :variant="statusVariant(data.reviewStatus)">{{ $t(statusKey(data.reviewStatus)) }}</VcStatus>
-          </div>
+          <VcStatus :variant="statusVariant(data.reviewStatus)">{{ $t(statusKey(data.reviewStatus)) }}</VcStatus>
         </template>
       </VcColumn>
       <VcColumn
