@@ -11,6 +11,6 @@ public class CustomerReviewImageAuthorizationRequirementFactory : IFileAuthoriza
 
     public IAuthorizationRequirement Create(File file, string permission)
     {
-        return new CustomerReviewAuthorizationRequirement();
+        return new CustomerReviewAuthorizationRequirement { Permission = permission };
     }
 }

@@ -5,17 +5,20 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using VirtoCommerce.CustomerReviews.ExperienceApi.Commands;
 using VirtoCommerce.CustomerReviews.ExperienceApi.Queries;
+using VirtoCommerce.FileExperienceApi.Core.Extensions;
 using VirtoCommerce.FileExperienceApi.Core.Models;
 using VirtoCommerce.Platform.Core;
 using VirtoCommerce.Platform.Core.Common;
 using VirtoCommerce.Platform.Core.Security;
 using VirtoCommerce.StoreModule.Core.Services;
 using static VirtoCommerce.Xapi.Core.ModuleConstants;
+using FilePermissions = VirtoCommerce.FileExperienceApi.Core.ModuleConstants.Security.Permissions;
 
 namespace VirtoCommerce.CustomerReviews.ExperienceApi.Authorization;
 
 public class CustomerReviewAuthorizationRequirement : IAuthorizationRequirement
 {
+    public string Permission { get; set; }
 }
 
 public class CustomerReviewAuthorizationHandler : AuthorizationHandler<CustomerReviewAuthorizationRequirement>
@@ -40,7 +43,10 @@ public class CustomerReviewAuthorizationHandler : AuthorizationHandler<CustomerR
 
             switch (context.Resource)
             {
-                case File:
+                case File file:
+                    // Review images are public; any other operation is available until the file is attached
+                    authorized = requirement.Permission.EqualsIgnoreCase(FilePermissions.Read) || file.OwnerIsEmpty();
+                    break;
                 case CustomerReviewsQuery:
                     authorized = true;
                     break;
